@@ -2,6 +2,6 @@
 
  * [Spring Boot Reference](https://docs.spring.io/spring-boot/docs/current-SNAPSHOT/reference/htmlsingle/) 
 
- * [Spring Boot Reference 中文版本]
+ * [Spring Boot Reference 中文翻译版本 1.5.2.RELEASE](http://blog.geekidentity.com/spring/spring_boot_translation/)
 
 ## Tutorials
