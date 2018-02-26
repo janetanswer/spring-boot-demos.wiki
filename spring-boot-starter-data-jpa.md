@@ -24,5 +24,5 @@ Spring boot使用如下算法来选择数据库连接池：
 spring.datasource.tomcat.max-active=50  
 spring.datasource.tomcat.test-on-borrow=true  
 
-也可以配置自己的连接池：
+也可以配置自己的连接池：  
 Additional connection pools can always be configured manually. If you define your own DataSource bean, auto-configuration does not occur.
