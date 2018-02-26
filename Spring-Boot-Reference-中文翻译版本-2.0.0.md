@@ -55,3 +55,8 @@ Java的javax.sql.DataSource接口提供了一个标准的方法用于数据库�
 > **For a pooling DataSource to be created, we need to be able to verify that a valid Driver class is available, so we check for that before doing anything. In other words, if you set spring.datasource.driver-class-name=com.mysql.jdbc.Driver, then that class has to be loadable.**
 
 DataSource配置由外部的配置属性所控制。例如：你可以声明以下内容在“application.properties”文件中
+
+
+## 29.3 JPA and "Spring Data"
+
+
