@@ -13,3 +13,6 @@ Java的javax.sql.DataSource接口提供了一个标准的方法用于数据库�
 > See the “How-to” section for more advanced examples, typically to take full control over the configuration of the DataSource.
 
 查看79.1 Configure a Custom DataSource 章节，那里有更多高级的例子。
+
+## 29.1.1 Embedded Database Support
+## 29.1.2 Connection to a Production Database
