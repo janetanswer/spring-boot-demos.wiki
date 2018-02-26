@@ -37,3 +37,6 @@ Additional connection pools can always be configured manually. If you define you
 @EnableAutoConfiguration  
 @EntityScan(basePackageClasses=City.class)  
 public class Application {  //...  }    
+
+### Spring Data JPA Repositories
+ 
