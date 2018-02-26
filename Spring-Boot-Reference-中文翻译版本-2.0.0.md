@@ -9,3 +9,7 @@ Spring框架对数据库操作提供了广泛的支持，用户可以使用JdbcT
 > Java’s javax.sql.DataSource interface provides a standard method of working with database connections. Traditionally, a 'DataSource' uses a URL along with some credentials to establish a database connection.
 
 Java的javax.sql.DataSource接口提供了一个标准的方法用于数据库连接，传统上，一个“DataSource”使用一个URL，以及一些认证信息来建立数据库连接。
+
+> See the “How-to” section for more advanced examples, typically to take full control over the configuration of the DataSource.
+
+查看79.1 Configure a Custom DataSource 章节，那里有更多高级的例子。
