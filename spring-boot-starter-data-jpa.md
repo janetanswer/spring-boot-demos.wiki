@@ -26,3 +26,14 @@ spring.datasource.tomcat.test-on-borrow=true
 
 也可以配置自己的连接池：  
 Additional connection pools can always be configured manually. If you define your own DataSource bean, auto-configuration does not occur.
+
+
+## JPA
+### Entity Classes
+被加了@EnableAutoConfiguration 或者 @SpringBootApplication注解的类所属的包和子包都会自动扫描，所有加了@Entity, @Embeddable, 或者 @MappedSuperclass注解的类都会被考虑为Entity。  
+
+也可以使用@EntityScan来制定扫描范围，提高启动效率。例子如下：
+> @Configuration  
+@EnableAutoConfiguration  
+@EntityScan(basePackageClasses=City.class)  
+public class Application {  //...  }    
