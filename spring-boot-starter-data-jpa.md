@@ -28,8 +28,8 @@ spring.datasource.tomcat.test-on-borrow=true
 Additional connection pools can always be configured manually. If you define your own DataSource bean, auto-configuration does not occur.
 
 
-## JPA
-### Entity Classes
+## 3.JPA
+### 3.1.Entity Classes
 被加了@EnableAutoConfiguration 或者 @SpringBootApplication注解的类所属的包和子包都会自动扫描，所有加了@Entity, @Embeddable, 或者 @MappedSuperclass注解的类都会被考虑为Entity。  
 
 也可以使用@EntityScan来制定扫描范围，提高启动效率。例子如下：
@@ -38,5 +38,9 @@ Additional connection pools can always be configured manually. If you define you
 @EntityScan(basePackageClasses=City.class)  
 public class Application {  //...  }    
 
-### Spring Data JPA Repositories
- 
+### 3.2.Spring Data JPA Repositories
+Spring Data repositories是一系列接口用于访问数据，JPA查询方法可以通过方法名自动实现。  
+Spring Data repositories通常是继承自Repository或者CrudRepository接口，如果启用了自动配置，repositories会自动扫描到。 
+
+### 3.3 创建/删除表
+默认情况下
