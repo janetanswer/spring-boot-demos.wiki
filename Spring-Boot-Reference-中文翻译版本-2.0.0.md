@@ -14,5 +14,23 @@ Java的javax.sql.DataSource接口提供了一个标准的方法用于数据库�
 
 查看79.1 Configure a Custom DataSource 章节，那里有更多高级的例子。
 
-## 29.1.1 Embedded Database Support
-## 29.1.2 Connection to a Production Database
+### 29.1.1 Embedded Database Support
+### 29.1.2 Connection to a Production Database
+
+> Production database connections can also be auto-configured by using a pooling DataSource. Spring Boot uses the following algorithm for choosing a specific implementation:
+> 1. We prefer HikariCP for its performance and concurrency. If HikariCP is available, we always choose it.
+> 2. Otherwise, if the Tomcat pooling DataSource is available, we use it.
+> 3. If neither HikariCP nor the Tomcat pooling datasource are available and if Commons DBCP2 is available, we use it.
+> 
+> If you use the spring-boot-starter-jdbc or spring-boot-starter-data-jpa “starters”, you automatically get a dependency to HikariCP.
+You can bypass that algorithm completely and specify the connection pool to use by setting the spring.datasource.type property. This is especially important if you run your application in a Tomcat container, as tomcat-jdbc is provided by default.
+Additional connection pools can always be configured manually. If you define your own DataSource bean, auto-configuration does not occur.
+
+
+生产上的数据库连接会进行数据库连接池的自动配置。Spring boot使用如下算法来选择数据库连接池：
+1. 优先选用HikariCP，因为他的性能及并发。如果HikariCP是可用的，就总是会选用它。
+2. 其次，如果Tomcat数据库连接池可用，我们会选用它。
+3. 再其次，我们会选用Commons DBCP2。
+
+如果使用了“spring-boot-starter-jdbc”或者“spring-boot-starter-data-jpa”，会自动的依赖HikariCP。
+也可以完全不用spring-boot帮你选用的连接池，通过设置"spring.datasource.type"属性即可。
