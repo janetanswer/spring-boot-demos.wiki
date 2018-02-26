@@ -23,8 +23,10 @@ Java的javax.sql.DataSource接口提供了一个标准的方法用于数据库�
 > 3. If neither HikariCP nor the Tomcat pooling datasource are available and if Commons DBCP2 is available, we use it.
 > 
 > If you use the spring-boot-starter-jdbc or spring-boot-starter-data-jpa “starters”, you automatically get a dependency to HikariCP.
-You can bypass that algorithm completely and specify the connection pool to use by setting the spring.datasource.type property. This is especially important if you run your application in a Tomcat container, as tomcat-jdbc is provided by default.
-Additional connection pools can always be configured manually. If you define your own DataSource bean, auto-configuration does not occur.
+> 
+>You can bypass that algorithm completely and specify the connection pool to use by setting the spring.datasource.type property. This is especially important if you run your application in a Tomcat container, as tomcat-jdbc is provided by default.
+> 
+> Additional connection pools can always be configured manually. If you define your own DataSource bean, auto-configuration does not occur.
 
 
 生产上的数据库连接会进行数据库连接池的自动配置。Spring boot使用如下算法来选择数据库连接池：
@@ -33,4 +35,7 @@ Additional connection pools can always be configured manually. If you define you
 3. 再其次，我们会选用Commons DBCP2。
 
 如果使用了“spring-boot-starter-jdbc”或者“spring-boot-starter-data-jpa”，会自动的依赖HikariCP。
+
 也可以完全不用spring-boot帮你选用的连接池，通过设置"spring.datasource.type"属性即可。
+
+可以手工配置其它的数据库连接池，如果自己定义了DataSource，自动配置就不再起作用。
