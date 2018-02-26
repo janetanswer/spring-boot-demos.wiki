@@ -39,3 +39,19 @@ Java的javax.sql.DataSource接口提供了一个标准的方法用于数据库�
 也可以完全不用spring-boot帮你选用的连接池，通过设置"spring.datasource.type"属性即可。
 
 可以手工配置其它的数据库连接池，如果自己定义了DataSource，自动配置就不再起作用。
+
+
+>DataSource configuration is controlled by external configuration properties in spring.datasource.*. For example, you might declare the following section in application.properties:
+> 
+> spring.datasource.url=jdbc:mysql://localhost/test
+> spring.datasource.username=dbuser
+> spring.datasource.password=dbpass
+> spring.datasource.driver-class-name=com.mysql.jdbc.Driver
+> 
+> **You should at least specify the URL by setting the spring.datasource.url property. Otherwise, Spring Boot tries to auto-configure an embedded database.**
+> 
+> **You often do not need to specify the driver-class-name, since Spring Boot can deduce it for most databases from the url.**
+> 
+> **For a pooling DataSource to be created, we need to be able to verify that a valid Driver class is available, so we check for that before doing anything. In other words, if you set spring.datasource.driver-class-name=com.mysql.jdbc.Driver, then that class has to be loadable.**
+
+DataSource配置由外部的配置属性所控制。例如：你可以声明以下内容在“application.properties”文件中
