@@ -1,1 +1,1 @@
-Spring Boot Reference
+[Installation](https://github.com/onevcat/Kingfisher/wiki/Installation-Guide) 
