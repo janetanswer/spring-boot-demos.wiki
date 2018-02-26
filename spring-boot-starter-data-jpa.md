@@ -3,7 +3,7 @@
 
 ## 1.数据库连接属性配置
 
-application.properties文件中进行数据库的配置。
+在application.properties文件中进行数据库的配置。
 
 数据库的连接属性参见[DataSourceProperties](https://github.com/spring-projects/spring-boot/blob/master/spring-boot-project/spring-boot-autoconfigure/src/main/java/org/springframework/boot/autoconfigure/jdbc/DataSourceProperties.java)的相关属性，其中包括了数据库的URL，用户名，密码等信息。
 
@@ -11,3 +11,18 @@ application.properties文件中进行数据库的配置。
 > spring.datasource.url=jdbc:mysql://localhost/test  
 spring.datasource.username=dbuser  
 spring.datasource.password=dbpass
+
+## 2.连接池配置
+Spring boot使用如下算法来选择数据库连接池：  
++ 优先选用HikariCP，因为他的性能及并发。如果HikariCP是可用的，就总是会选用它。  
++ 其次，如果Tomcat数据库连接池可用，我们会选用它。  
++ 再其次，我们会选用Commons DBCP2。  
+
+可以使用spring.datasource.hikari.*，spring.datasource.tomcat.*，spring.datasource.dbcp2.*等属性配置控制连接池的配置
+例如：
+> spring.datasource.tomcat.max-wait=10000  
+spring.datasource.tomcat.max-active=50  
+spring.datasource.tomcat.test-on-borrow=true  
+
+也可以配置自己的连接池：
+Additional connection pools can always be configured manually. If you define your own DataSource bean, auto-configuration does not occur.
