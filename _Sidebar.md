@@ -5,7 +5,7 @@
  * [Spring Boot Reference 中文翻译版本 2.0.0]()
 
 ## Tutorials
-
+ * [spring boot starter data jpa](https://github.com/janetanswer/spring-boot-demos/wiki/spring-boot-starter-data-jpa)
 
 
 ## Quick Links
