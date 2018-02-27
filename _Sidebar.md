@@ -16,4 +16,4 @@
  * [spring boot](http://start.spring.io/)
 
 ## related knowledge point
- *[annotation]()
+ * [annotation](https://github.com/janetanswer/spring-boot-demos/wiki/_new)
