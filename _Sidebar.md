@@ -15,5 +15,5 @@
 ## Quick Links
  * [spring boot](http://start.spring.io/)
 
-## related knowledge point
- * [annotation](https://github.com/janetanswer/spring-boot-demos/wiki/_new)
+## Related knowledge point
+ * [annotation](https://github.com/janetanswer/spring-boot-demos/wiki/Annotation)
