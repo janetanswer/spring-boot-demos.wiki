@@ -16,4 +16,6 @@
 + 其它就是标准的mavne工程结构
 
 ## 3. 自动配置(Auto-configuration)
-+ 自动配置(Auto-configuration)是spring boot最重要的一个特性，Spring Boot尝试根据项目添加的依赖来进行自动配置。
+* 自动配置(Auto-configuration)是spring boot最重要的一个特性，Spring Boot尝试根据项目添加的依赖来进行自动配置。  
+
+     
