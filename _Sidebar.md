@@ -6,7 +6,7 @@
 
 ## Tutorials
  * [spring boot starter data jpa](https://github.com/janetanswer/spring-boot-demos/wiki/spring-boot-starter-data-jpa)  
-    * [IX. ‘How-to’ guides](https://github.com/janetanswer/spring-boot-demos/wiki/IX.-%E2%80%98How-to%E2%80%99-guides_%E4%B8%AD%E6%96%87%E7%BF%BB%E8%AF%91)
+ * [IX. ‘How-to’ guides](https://github.com/janetanswer/spring-boot-demos/wiki/IX.-%E2%80%98How-to%E2%80%99-guides_%E4%B8%AD%E6%96%87%E7%BF%BB%E8%AF%91)
 
 ## Quick Links
  * [spring boot](http://start.spring.io/)
