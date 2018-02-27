@@ -1,1 +1,0 @@
-[73.Spring Boot Application](https://github.com/janetanswer/spring-boot-demos/wiki/73.Spring-Boot-Application)
