@@ -13,8 +13,10 @@
 	     }  
      
      }
-+ 其它就是标准的mavne工程结构
+SpringApplication.run(BusDispatcherApplication.class, args)方法会根据pom里的依赖配置和代码中的注解来加载相应的配置，初始化bean，启动服务。
++ 其它就是标准的maven工程结构
 
+## 3.CommandLineRunner
  
 
      
