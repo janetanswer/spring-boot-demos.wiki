@@ -1,5 +1,5 @@
 # 1. 单线程的定时任务
-spring boot内置了定时任务，但是是一个单线程的定时任务。
+spring boot内置了定时任务，默认的执行方式是串行执行，也就是说无论有多少task，都是一个线程串行执行
 
 [@Schedule配置官方说明](http://www.baeldung.com/spring-scheduled-tasks)
 `该文档只涉及单线程的定时任务配置`
