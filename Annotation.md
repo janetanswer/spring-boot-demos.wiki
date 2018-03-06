@@ -12,7 +12,15 @@ this annotation is often placed on your main class，it implicitly defines a bas
 
 ## @EnableScheduling && @Scheduled
 @EnableScheduling：要用于@Configuration注解的类上。可以检测容器中所有的@Scheduled注解。  
-@Scheduled：这个类用于方法上，这个注解的方法执行时通过注册一个ScheduledAnnotationBeanPostProcessor。可以手工，更方便的是使用<task:annotation-driven/>或者使用 @EnableScheduling注解。
+@Scheduled：这个类用于方法上，这个注解的方法执行时通过注册一个ScheduledAnnotationBeanPostProcessor。可以手工，更方便的是使用<task:annotation-driven/>或者使用 @EnableScheduling注解。  
 
+      @Configuration
+      @EnableScheduling
+      public class AppConfig {
+           @Scheduled(fixedRate=1000)
+           public void work() {
+               // task execution logic
+           }
+       }
 
 
