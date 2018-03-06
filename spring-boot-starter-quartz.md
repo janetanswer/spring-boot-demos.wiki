@@ -60,6 +60,36 @@ Year : 可出现", - * /"四个字符，有效范围为1970-2099年
     
 
 # 2. 并发执行的定时任务  
+[EnableScheduling注解的官方说明](https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/scheduling/annotation/EnableScheduling.html)  
+
+      @Configuration
+      @EnableScheduling
+      public class AppConfig {
+           @Scheduled(fixedRate=1000)
+           public void work() {
+               // task execution logic
+           }
+       }
+
+By default, will be searching for an associated scheduler definition: either a unique TaskScheduler bean in the context, or a TaskScheduler bean named "taskScheduler" otherwise; the same lookup will also be performed for a ScheduledExecutorService bean. If neither of the two is resolvable, a local single-threaded default scheduler will be created and used within the registrar.默认情况下会去注册一个名为"taskScheduler"bean，如果找不到，就会创建一个默认的本地的单线程的scheduler，注册 
+
+When more control is desired, a @Configuration class may implement `SchedulingConfigurer`. This allows access to the underlying ScheduledTaskRegistrar instance. For example, the following example demonstrates how to customize the Executor used to execute scheduled tasks:
+
+     @Configuration
+     @EnableScheduling
+     public class AppConfig implements SchedulingConfigurer {
+         @Override
+         public void configureTasks(ScheduledTaskRegistrar taskRegistrar) {
+             taskRegistrar.setScheduler(taskExecutor());
+         }
+
+         @Bean(destroyMethod="shutdown")
+         public Executor taskExecutor() {
+             return Executors.newScheduledThreadPool(100);
+         }
+     }
+
+
 
 # 3. 并行任务和异步任务的配置
      @Configuration
