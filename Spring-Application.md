@@ -17,7 +17,7 @@ SpringApplication.run(BusDispatcherApplication.class, args)方法会根据pom里
 + 其它就是标准的maven工程结构
 
 ## 3.CommandLineRunner
-参见Chapter23.8。 
+参见Chapter23.8。  
 继承了这个接口的类，可以在服务启动前运行一些自己的代码。
 
      
