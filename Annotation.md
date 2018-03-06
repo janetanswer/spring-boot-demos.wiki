@@ -9,3 +9,10 @@ this annotation is often placed on your main class，it implicitly defines a bas
 
 ## @SpringBootApplication
 因为@Configuration，@EnableAutoConfiguration，@ComponentScan，这三个注解总是一起用于spring boot的主类上，所以Spring boot提供了这个注解来替换以上三个注解。@SpringBootApplication相当于 @Configuration、@EnableAutoConfiguration 、 @ComponentScan 三个的作用。
+
+## @EnableScheduling && @Scheduled
+@EnableScheduling：要用于@Configuration注解的类上。可以检测容器中所有的@Scheduled注解。  
+@Scheduled：这个类用于方法上，这个注解的方法执行时通过注册一个ScheduledAnnotationBeanPostProcessor。可以手工，更方便的是使用<task:annotation-driven/>或者使用 @EnableScheduling注解。
+
+
+
