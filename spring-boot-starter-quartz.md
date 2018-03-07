@@ -70,9 +70,14 @@ Year : 可出现", - * /"四个字符，有效范围为1970-2099年
            }
        }
 
-By default, will be searching for an associated scheduler definition: either a unique TaskScheduler bean in the context, or a TaskScheduler bean named "taskScheduler" otherwise; the same lookup will also be performed for a ScheduledExecutorService bean. If neither of the two is resolvable, a local single-threaded default scheduler will be created and used within the registrar.默认情况下会去注册一个名为"taskScheduler"bean，如果找不到，就会创建一个默认的本地的单线程的scheduler，注册 
+By default, will be searching for an associated scheduler definition: either a unique TaskScheduler bean in the context, or a TaskScheduler bean named "taskScheduler" otherwise; the same lookup will also be performed for a ScheduledExecutorService bean. If neither of the two is resolvable, a local single-threaded default scheduler will be created and used within the registrar.  
+默认情况下，会去在容器中找一个名字为taskScheduler的bean，或者是找一个ScheduledExecutorService 的bean。如果这两个都找不到，就会创建一个默认本地的单线程的scheduler，注册到ScheduledTaskRegistrar中。这个线程是用于执行定时任务的。
 
-When more control is desired, a @Configuration class may implement `SchedulingConfigurer`. This allows access to the underlying ScheduledTaskRegistrar instance. For example, the following example demonstrates how to customize the Executor used to execute scheduled tasks:
+When more control is desired, a @Configuration class may implement `SchedulingConfigurer`. This allows access to the underlying ScheduledTaskRegistrar instance.   
+如果需要扩展对定时任务的控制，这个@Configuration的类就要去实现`SchedulingConfigurer`接口。这个允许去访问ScheduledTaskRegistrar，注入不同的taskScheduler。
+
+For example, the following example demonstrates how to customize the Executor used to execute scheduled tasks:    
+以下这个例子就是向ScheduledTaskRegistrar注入了一个线程池。达到的效果就是如果有两个任务（两个@Schedule标记的任务），则不用再共用一个线程，不同的任务可以分到不同的线程处理。`但是需要注意的是：同一个任务还是得等上一次结束后才会启动下一次`
 
      @Configuration
      @EnableScheduling
@@ -87,6 +92,7 @@ When more control is desired, a @Configuration class may implement `SchedulingCo
              return Executors.newScheduledThreadPool(100);
          }
      }
+
 
 
 
