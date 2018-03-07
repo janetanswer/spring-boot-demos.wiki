@@ -58,7 +58,7 @@ Year : 可出现", - * /"四个字符，有效范围为1970-2099年
 
     
 
-# 2. 并发执行的定时任务  
+# 2. 并发执行的定时任务  （多个@Schedule任务并发）
 [EnableScheduling注解的官方说明](https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/scheduling/annotation/EnableScheduling.html)  
 
       @Configuration
@@ -96,7 +96,12 @@ For example, the following example demonstrates how to customize the Executor us
 
 
 
-# 3. 并行任务和异步任务的配置
+# 3. 异步（任务的启动不依赖于上一次的任务的完成）
+虽然官网上在说fixedRate时，有这么一句：Note that the beginning of the task execution doesn’t wait for the completion of the previous execution.但实际上同一个任务的执行还是依赖于上一次的任务的完成后才能启动的。
+
+
+
+# 4. 并行任务和异步任务的配置
      @Configuration
      @EnableScheduling
      public class ScheduleConfig implements SchedulingConfigurer, AsyncConfigurer
