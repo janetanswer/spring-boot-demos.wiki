@@ -97,7 +97,14 @@ For example, the following example demonstrates how to customize the Executor us
 
 
 # 3. 异步（任务的启动不依赖于上一次的任务的完成）
-虽然官网上在说fixedRate时，有这么一句：Note that the beginning of the task execution doesn’t wait for the completion of the previous execution.但实际上同一个任务的执行还是依赖于上一次的任务的完成后才能启动的。
+虽然官网上在说fixedRate时，有这么一句：Note that the beginning of the task execution doesn’t wait for the completion of the previous execution.但实际上同一个任务的执行还是依赖于上一次的任务的完成后才能启动的。  
+查了一些资料，对于@@EnableScheduling+@EnableAsync这种方式觉得不太保险。  
+spring task没有官方的方式去解决这个问题，所以换用spring quartz去解决这个问题。
+
+
+
+
+
 
 
 
