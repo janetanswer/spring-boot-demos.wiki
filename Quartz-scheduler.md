@@ -27,20 +27,34 @@ The best way to configure Quartz is to edit a quartz.properties file, and place 
 + 当一个Job的trigger触发的时候，execute(..)方法会被scheduler的一个工作线程调用，JobExecutionContext对象会将job实例和一些运行环境等信息带给execute(..)方法，这些信息包括“a handle to the Scheduler that executed it”，“a handle to the Trigger that triggered the execution”，“the job’s JobDetail object”和其它一些信息。  
 When the Job’s trigger fires (more on that in a moment), the execute(..) method is invoked by one of the scheduler’s worker threads. The JobExecutionContext object that is passed to this method provides the job instance with information about its “run-time” environment - a handle to the Scheduler that executed it, a handle to the Trigger that triggered the execution, the job’s JobDetail object, and a few other items.
 
-+ JobDetail 对象在Job被添加给scheduler的时候被Quartz client(your program)创建。  
++ JobDetail  
+该对象在Job被添加给scheduler的时候被Quartz client(your program)创建。  
 当实现Job接口的时候，只有一个execute(JobExecutionContext context)方法需要实现，这个方法里指定了具体的任务要做什么，同时Quartz还需要知道这个job的一些其他设置参数，这个时候，就需要JobDetailClass这个类了。 
 While a job class that you implement has the code that knows how do do the actual work of the particular type of job, Quartz needs to be informed about various attributes that you may wish an instance of that job to have. This is done via the JobDetail class。  
-The JobDetail object is created by the Quartz client (your program) at the time the Job is added to the scheduler. It contains various property settings for the Job, as well as a JobDataMap, which can be used to store state information for a given instance of your job class. It is essentially the definition of the job instance, and is discussed in further detail in the next lesson.  
-
-+ 每次scheduler执行任务，在调用 execute(..) 方法之前，都会新建一个Job的实例。当执行完以后，这个Job的实例都会被回收。所以在job的实例里存放任何内容都是没用的，所以如果要想保留一些job的状态信息，就要使用JobDetail 中的 JobDataMap。  
-Notice that we give the scheduler a JobDetail instance, and that it knows the type of job to be executed by simply providing the job’s class as we build the JobDetail. Each (and every) time the scheduler executes the job, it creates a new instance of the class before calling its execute(..) method. When the execution is complete, references to the job class instance are dropped, and the instance is then garbage collected. One of the ramifications of this behavior is the fact that jobs must have a no-argument constructor (when using the default JobFactory implementation). Another ramification is that it does not make sense to have state data-fields defined on the job class - as their values would not be preserved between job executions.  
-You may now be wanting to ask “how can I provide properties/configuration for a Job instance?” and “how can I keep track of a job’s state between executions?” The answer to these questions are the same: the key is the JobDataMap, which is part of the JobDetail object.
-
-
-+ 例子：
+The JobDetail object is created by the Quartz client (your program) at the time the Job is added to the scheduler. It contains various property settings for the Job, as well as a JobDataMap, which can be used to store state information for a given instance of your job class. It is essentially the definition of the job instance, and is discussed in further detail in the next lesson.   
     > JobDetail job = newJob(HelloJob.class)
       .withIdentity("myJob", "group1") // name "myJob", group "group1"
       .build();
+
++ JobDataMap：  
+每次scheduler执行任务，在调用 execute(..) 方法之前，都会新建一个Job的实例。当执行完以后，这个Job的实例都会被回收。所以在job的实例里存放任何内容都是没用的，所以如果要想保留一些job的状态信息，就要使用JobDetail 中的 JobDataMap。 
+Notice that we give the scheduler a JobDetail instance, and that it knows the type of job to be executed by simply providing the job’s class as we build the JobDetail. Each (and every) time the scheduler executes the job, it creates a new instance of the class before calling its execute(..) method. When the execution is complete, references to the job class instance are dropped, and the instance is then garbage collected. One of the ramifications of this behavior is the fact that jobs must have a no-argument constructor (when using the default JobFactory implementation). Another ramification is that it does not make sense to have state data-fields defined on the job class - as their values would not be preserved between job executions.  
+You may now be wanting to ask “how can I provide properties/configuration for a Job instance?” and “how can I keep track of a job’s state between executions?” The answer to these questions are the same: the key is the JobDataMap, which is part of the JobDetail object.  
+如果用了持久化的JobStore，对于存到JobDataMap里的对象就要谨慎一些了，可能会遇到持久化的问题。  
+尽量不要在job里有set方法。  
+因为Triggers 也是可以关联JobDataMaps 。从JobExecutionContext 中获取的JobDataMaps 是两个的集合，会存在同名的属性被覆盖的问题。
+
+    > JobDetail job = newJob(DumbJob.class)  
+      .withIdentity("myJob", "group1") // name "myJob", group "group1"  
+      .usingJobData("jobSays", "Hello World!")  
+      .usingJobData("myFloatValue", 3.141f)  
+      .build();
+
+
+
+
+
+
 
 
 
