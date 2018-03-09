@@ -8,10 +8,16 @@ The best way to configure Quartz is to edit a quartz.properties file, and place 
 
 
 # Lesson 1: Using Quartz
-注意以下几个核心对象： 
-+ scheduler：调度程序，将任务和trigger关联起来。
-+ job：需要定时执行的任务
-+ trigger：触发器，觉得任务以什么频率进行操作。  
+注意以下几个核心接口： 
++ Scheduler：调度程序，将任务和trigger关联起来。 the main API for interacting with the scheduler.  
++ Job：需要定时执行的任务。an interface to be implemented by components that you wish to have executed by the scheduler.  
++ JobDetail： used to define instances of Jobs.  
++ JobBuilder：used to define/build JobDetail instances, which define instances of Jobs.  
++ trigger：触发器，觉得任务以什么频率进行操作。a component that defines the schedule upon which a given Job will be executed. 
++ TriggerBuilder： used to define/build Trigger instances.  
+
 
 使用说明：
-+ 在使用scheduler之前，得先实例化它，通常是用SchedulerFactory来获取一个scheduler实例。当一个scheduler实例化后，就可以进行“启动”，“设置为备用模式”，“关闭”等操作。需要注意的是，一个scheduler被关闭以后，不能再重启，只能重新实例化。scheduler进行“start”操作以后，Triggers 才会触发。
++ 在使用scheduler之前，得先实例化它，通常是用SchedulerFactory来获取一个scheduler实例。当一个scheduler实例化后，就可以进行“start”，“设置为备用模式”，“shutdown”等操作。也可以使用“add”、“remove”、“list Jobs and Triggers”及其他操作。  
++ 一个scheduler被关闭以后，不能再重启，只能重新实例化。  
++ scheduler进行“start”操作以后，Triggers 才会触发。
