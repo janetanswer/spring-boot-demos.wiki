@@ -40,8 +40,7 @@ The JobDetail object is created by the Quartz client (your program) at the time 
 每次scheduler执行任务，在调用 execute(..) 方法之前，都会新建一个Job的实例。当执行完以后，这个Job的实例都会被回收。所以在job的实例里存放任何内容都是没用的，所以如果要想保留一些job的状态信息，就要使用JobDetail 中的 JobDataMap。 
 Notice that we give the scheduler a JobDetail instance, and that it knows the type of job to be executed by simply providing the job’s class as we build the JobDetail. Each (and every) time the scheduler executes the job, it creates a new instance of the class before calling its execute(..) method. When the execution is complete, references to the job class instance are dropped, and the instance is then garbage collected. One of the ramifications of this behavior is the fact that jobs must have a no-argument constructor (when using the default JobFactory implementation). Another ramification is that it does not make sense to have state data-fields defined on the job class - as their values would not be preserved between job executions.  
 You may now be wanting to ask “how can I provide properties/configuration for a Job instance?” and “how can I keep track of a job’s state between executions?” The answer to these questions are the same: the key is the JobDataMap, which is part of the JobDetail object.  
-如果用了持久化的JobStore，对于存到JobDataMap里的对象就要谨慎一些了，可能会遇到持久化的问题。  
-尽量不要在job里有set方法。  
+如果用了持久化的JobStore，对于存到JobDataMap里的对象就要谨慎一些了，可能会遇到持久化的问题。    
 因为Triggers 也是可以关联JobDataMaps 。从JobExecutionContext 中获取的JobDataMaps 是两个的集合，会存在同名的属性被覆盖的问题。
 
     > JobDetail job = newJob(DumbJob.class)  
@@ -50,12 +49,13 @@ You may now be wanting to ask “how can I provide properties/configuration for 
       .usingJobData("myFloatValue", 3.141f)  
       .build();
 
++ Job “Instances”
+在该文档中，我们将JobDetail 称为“job definition” or “JobDetail instance”或者就是“job”，每个执行的job任务称为“job instance” or “instance of a job definition”。  
+In “Quartz speak”, we refer to each stored JobDetail as a “job definition” or “JobDetail instance”, and we refer to a each executing job as a “job instance” or “instance of a job definition”. Usually if we just use the word “job” we are referring to a named definition, or JobDetail. When we are referring to the class implementing the job interface, we usually use the term “job class”.
 
 
-
-
-
-
++ Job State and Concurrency
+@DisallowConcurrentExecution ：
 
 
 
