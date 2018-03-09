@@ -21,3 +21,4 @@ The best way to configure Quartz is to edit a quartz.properties file, and place 
 + 在使用scheduler之前，得先实例化它，通常是用SchedulerFactory来获取一个scheduler实例。当一个scheduler实例化后，就可以进行“start”，“设置为备用模式”，“shutdown”等操作。也可以使用“add”、“remove”、“list Jobs and Triggers”及其他操作。  
 + 一个scheduler被关闭以后，不能再重启，只能重新实例化。  
 + scheduler进行“start”操作以后，Triggers 才会触发。
++ job的定义是通过JobBuilder的build方法。 tirgger的定义是通过TriggerBuilder的build方法。
