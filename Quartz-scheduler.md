@@ -7,7 +7,7 @@ The best way to configure Quartz is to edit a quartz.properties file, and place 
  - [Quartz Configuration Reference](http://www.quartz-scheduler.org/documentation/quartz-2.2.x/configuration/ConfigThreadPool.html)
 
 
-# Lesson 1: Using Quartz
+# Using Quartz
 注意以下几个核心接口： 
 + Scheduler：调度程序，将任务和trigger关联起来。 the main API for interacting with the scheduler.  
 + Job：需要定时执行的任务。an interface to be implemented by components that you wish to have executed by the scheduler.  
