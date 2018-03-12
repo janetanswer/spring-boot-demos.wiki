@@ -17,8 +17,6 @@
 
 ## Quick Links
  * [spring boot](http://start.spring.io/)
- * [quartz](http://www.quartz-scheduler.org/)
 
 ## Related knowledge point
  * [annotation](https://github.com/janetanswer/spring-boot-demos/wiki/Annotation)
- * [quartz](https://github.com/janetanswer/spring-boot-demos/wiki/Quartz-scheduler/_edit)
