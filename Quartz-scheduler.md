@@ -49,14 +49,14 @@ You may now be wanting to ask “how can I provide properties/configuration for 
       .usingJobData("myFloatValue", 3.141f)  
       .build();
 
-+ Job “Instances”
++ Job “Instances”  
 在该文档中，我们将JobDetail 称为“job definition” or “JobDetail instance”或者就是“job”，每个执行的job任务称为“job instance” or “instance of a job definition”。  
 In “Quartz speak”, we refer to each stored JobDetail as a “job definition” or “JobDetail instance”, and we refer to a each executing job as a “job instance” or “instance of a job definition”. Usually if we just use the word “job” we are referring to a named definition, or JobDetail. When we are referring to the class implementing the job interface, we usually use the term “job class”.
 
 
-+ Job State and Concurrency
-@DisallowConcurrentExecution ：
-
++ Job State and Concurrency  
+@DisallowConcurrentExecution ：这个注解是加到job class上的，用于告诉quartz，对于一个job definition，不要同时执行多个job任务。注意这个限制是放到job definition（jobDetail）上的，所以如果是多个jobDetail，是可以同时运行的。
+@PersistJobDataAfterExecution ：这个注解是加到job class上的，用于告诉quartz，在每次任务执行成功完成后，update the stored copy of the JobDetail’s JobDataMap。这个注解也是作用于jobDetail对象上的。
 
 
 
