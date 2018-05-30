@@ -13,6 +13,7 @@
  * [spring applicatoin](https://github.com/janetanswer/spring-boot-demos/wiki/Spring-Application) 
  * [spring-boot-starter-data-jpa](https://github.com/janetanswer/spring-boot-demos/wiki/spring-boot-starter-data-jpa) 
  * [spring-boot-starter-quartz](https://github.com/janetanswer/spring-boot-demos/wiki/spring-boot-starter-quartz) 
+ * [Externalized Configuration]
 
 
 ## Quick Links
